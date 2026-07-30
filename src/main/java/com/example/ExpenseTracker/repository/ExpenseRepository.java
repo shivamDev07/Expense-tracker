@@ -1,5 +1,6 @@
 package com.example.ExpenseTracker.repository;
 
+import com.example.ExpenseTracker.custom.ExpenseCustomRepository;
 import com.example.ExpenseTracker.entity.Expense;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ExpenseRepository extends MongoRepository<Expense,String> {
+public interface ExpenseRepository extends MongoRepository<Expense,String>, ExpenseCustomRepository {
 
     List<Expense> findByUserId(String userId);
 
