@@ -1,5 +1,6 @@
 package com.example.ExpenseTracker.service;
 
+import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
 import com.example.ExpenseTracker.entity.Expense;
 import com.example.ExpenseTracker.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
@@ -60,5 +61,10 @@ public class ExpenseService {
     public List<Expense> searchExpenses(String userId, String keyword) {
 
         return expenseRepository.findByUserIdAndTitleContainingIgnoreCase(userId, keyword);
+    }
+
+    public List<Expense> filterExpenses(String userId, ExpenseFilterRequest filterRequest){
+
+        return expenseRepository.filterExpenses(userId, filterRequest);
     }
 }

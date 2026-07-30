@@ -1,5 +1,6 @@
 package com.example.ExpenseTracker.controller;
 
+import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
 import com.example.ExpenseTracker.entity.Expense;
 import com.example.ExpenseTracker.entity.User;
 import com.example.ExpenseTracker.service.ExpenseService;
@@ -70,5 +71,13 @@ public class ExpenseController {
         User user = (User) authentication.getPrincipal();
 
         return ResponseEntity.ok(expenseService.searchExpenses(user.getId(), keyword));
+    }
+
+    @PostMapping("/filter")
+    public ResponseEntity<List<Expense>> filterExpenses(@RequestBody ExpenseFilterRequest filterRequest, Authentication authentication){
+
+        User user = (User) authentication.getPrincipal();
+
+        return ResponseEntity.ok(expenseService.filterExpenses(user.getId(), filterRequest));
     }
 }
