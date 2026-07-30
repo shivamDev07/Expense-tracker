@@ -4,6 +4,8 @@ import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
 import com.example.ExpenseTracker.entity.Expense;
 import com.example.ExpenseTracker.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -66,5 +68,9 @@ public class ExpenseService {
     public List<Expense> filterExpenses(String userId, ExpenseFilterRequest filterRequest){
 
         return expenseRepository.filterExpenses(userId, filterRequest);
+    }
+
+    public Page<Expense> getExpensesByUser(String userId, Pageable pageable) {
+        return expenseRepository.findByUserId(userId, pageable);
     }
 }

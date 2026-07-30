@@ -5,6 +5,10 @@ import com.example.ExpenseTracker.entity.Expense;
 import com.example.ExpenseTracker.entity.User;
 import com.example.ExpenseTracker.service.ExpenseService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -32,11 +36,28 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Expense>> getAllExpenses(Authentication authentication) {
+    public ResponseEntity<Page<Expense>> getAllExpenses(
+
+            @RequestParam(defaultValue = "0") int page,
+
+            @RequestParam(defaultValue = "5") int size,
+
+            @RequestParam(defaultValue = "expenseDate") String sortBy,
+
+            @RequestParam(defaultValue = "desc") String direction,
+
+            Authentication authentication
+    ) {
 
         User user = (User) authentication.getPrincipal();
 
-        return ResponseEntity.ok(expenseService.getExpensesByUser(user.getId()));
+        Sort sort = direction.equalsIgnoreCase("asc")
+                ? Sort.by(sortBy).ascending()
+                : Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return ResponseEntity.ok(expenseService.getExpensesByUser(user.getId(), pageable));
     }
 
     @GetMapping("/{id}")

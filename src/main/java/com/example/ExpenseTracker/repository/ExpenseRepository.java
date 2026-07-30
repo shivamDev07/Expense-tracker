@@ -2,6 +2,8 @@ package com.example.ExpenseTracker.repository;
 
 import com.example.ExpenseTracker.custom.ExpenseCustomRepository;
 import com.example.ExpenseTracker.entity.Expense;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -23,4 +25,6 @@ public interface ExpenseRepository extends MongoRepository<Expense,String>, Expe
     List<Expense> findByUserIdAndTitleContainingIgnoreCase(String userId, String keyword);
 
     Optional<Expense> findByIdAndUserId(String id, String userId);
+
+    Page<Expense> findByUserId(String userId, Pageable pageable);
 }
