@@ -63,4 +63,12 @@ public class ExpenseController {
 
         return ResponseEntity.ok("Expense deleted successfully");
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Expense>> searchExpenses(@RequestParam String keyword, Authentication authentication) {
+
+        User user = (User) authentication.getPrincipal();
+
+        return ResponseEntity.ok(expenseService.searchExpenses(user.getId(), keyword));
+    }
 }

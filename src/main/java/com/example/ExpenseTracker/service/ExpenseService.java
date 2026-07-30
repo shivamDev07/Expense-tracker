@@ -55,4 +55,10 @@ public class ExpenseService {
 
         expenseRepository.delete(expense);
     }
+
+//    Search Expense
+    public List<Expense> searchExpenses(String userId, String keyword) {
+
+        return expenseRepository.findByUserIdAndTitleContainingIgnoreCase(userId, keyword);
+    }
 }
