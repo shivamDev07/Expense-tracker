@@ -24,15 +24,19 @@ public class ExpenseService {
     }
 
     // Get Expense by ID
-    public Expense getExpenseById(String id) {
-        return expenseRepository.findById(id)
+    public Expense getExpenseById(String expenseId, String userId) {
+
+        return expenseRepository
+                .findByIdAndUserId(expenseId, userId)
                 .orElseThrow(() -> new RuntimeException("Expense not found"));
     }
 
     // Update Expense
-    public Expense updateExpense(String id, Expense updatedExpense) {
+    public Expense updateExpense(String expenseId,
+                                 String userId,
+                                 Expense updatedExpense) {
 
-        Expense expense = getExpenseById(id);
+        Expense expense = getExpenseById(expenseId, userId);
 
         expense.setTitle(updatedExpense.getTitle());
         expense.setDescription(updatedExpense.getDescription());
@@ -44,7 +48,11 @@ public class ExpenseService {
     }
 
     // Delete Expense
-    public void deleteExpense(String id) {
-        expenseRepository.deleteById(id);
+    public void deleteExpense(String expenseId,
+                              String userId) {
+
+        Expense expense = getExpenseById(expenseId, userId);
+
+        expenseRepository.delete(expense);
     }
 }

@@ -39,21 +39,27 @@ public class ExpenseController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Expense> getExpenseById(@PathVariable String id) {
+    public ResponseEntity<Expense> getExpenseById(@PathVariable String id, Authentication authentication) {
 
-        return ResponseEntity.ok(expenseService.getExpenseById(id));
+        User user = (User) authentication.getPrincipal();
+
+        return ResponseEntity.ok(expenseService.getExpenseById(id, user.getId()));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Expense> updateExpense(@PathVariable String id, @RequestBody Expense expense) {
+    public ResponseEntity<Expense> updateExpense(@PathVariable String id, @RequestBody Expense expense, Authentication authentication) {
 
-        return ResponseEntity.ok(expenseService.updateExpense(id, expense));
+        User user = (User) authentication.getPrincipal();
+
+        return ResponseEntity.ok(expenseService.updateExpense(id, user.getId(), expense));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteExpense(@PathVariable String id) {
+    public ResponseEntity<String> deleteExpense(@PathVariable String id, Authentication authentication) {
 
-        expenseService.deleteExpense(id);
+        User user = (User) authentication.getPrincipal();
+
+        expenseService.deleteExpense(id, user.getId());
 
         return ResponseEntity.ok("Expense deleted successfully");
     }

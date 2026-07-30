@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ExpenseRepository extends MongoRepository<Expense,String> {
@@ -19,4 +20,6 @@ public interface ExpenseRepository extends MongoRepository<Expense,String> {
     List<Expense> findByUserIdAndExpenseDateBetween(String userId, Instant startDate, Instant endDate);
 
     List<Expense> findByUserIdAndTitleContainingIgnoreCase(String userId, String keyword);
+
+    Optional<Expense> findByIdAndUserId(String id, String userId);
 }
