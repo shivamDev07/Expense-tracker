@@ -1,0 +1,174 @@
+.login-container {
+
+  height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+
+
+.login-form {
+
+  width: 350px;
+
+  padding: 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+  border: 1px solid #ddd;
+
+}
+
+
+
+.login-form input {
+
+  padding: 12px;
+
+  font-size: 16px;
+
+}
+
+
+
+.login-form button {
+
+  padding: 12px;
+
+  cursor: pointer;
+
+}
+
+
+
+.error {
+
+  color: red;
+
+}
+
+
+
+.navbar {
+
+  height: 60px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #ddd;
+
+}
+
+
+
+.navbar button {
+
+  padding: 8px 15px;
+
+  cursor: pointer;
+
+}
+
+
+
+.dashboard-layout {
+
+  display: flex;
+
+}
+
+
+
+.sidebar {
+
+  width: 220px;
+
+  height: calc(100vh - 60px);
+
+  padding: 20px;
+
+  border-right: 1px solid #ddd;
+
+}
+
+
+
+.sidebar ul {
+
+  list-style: none;
+
+}
+
+
+
+.sidebar li {
+
+  margin-bottom: 20px;
+
+  cursor: pointer;
+
+}
+
+
+
+.dashboard-content {
+
+  padding: 30px;
+
+}
+
+
+
+.nav-links {
+
+  display: flex;
+
+  gap: 15px;
+
+  align-items: center;
+
+}
+
+
+.nav-links a {
+
+  text-decoration: none;
+
+}
+
+
+.card-container {
+
+  display: flex;
+
+  gap: 20px;
+
+  margin-top: 30px;
+
+}
+
+
+.card {
+
+  width: 200px;
+
+  padding: 20px;
+
+  border: 1px solid #ddd;
+
+}

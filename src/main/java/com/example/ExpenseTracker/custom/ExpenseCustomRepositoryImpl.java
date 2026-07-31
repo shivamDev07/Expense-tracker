@@ -17,9 +17,7 @@ public class ExpenseCustomRepositoryImpl implements ExpenseCustomRepository {
     private final MongoTemplate mongoTemplate;
 
     @Override
-    public List<Expense> filterExpenses(
-            String userId,
-            ExpenseFilterRequest filterRequest) {
+    public List<Expense> filterExpenses(String userId, ExpenseFilterRequest filterRequest) {
 
         Query query = new Query();
 
