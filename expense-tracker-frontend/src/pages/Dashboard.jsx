@@ -1,5 +1,10 @@
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Slidebar";
+import SummaryCards from "../components/dashboard/SummaryCards";
+import ExpenseChart from "../components/dashboard/ExpenseChart";
+import CategoryChart from "../components/dashboard/CategoryChart";
+import RecentTransactions from "../components/dashboard/RecentTransactions";
+import AnalyticsCard from "../components/dashboard/AnalyticsCard";
 
 
 function Dashboard() {
@@ -27,49 +32,33 @@ function Dashboard() {
           </h1>
 
 
-          <div className="card-container">
+          <SummaryCards />
 
+            <div className="row mt-4">
 
-            <div className="card">
+                <div className="col-lg-8">
 
-              <h3>
-                Total Expense
-              </h3>
+                    <ExpenseChart />
 
-              <p>
-                ₹0
-              </p>
+                </div>
 
-            </div>
+                <div className="col-lg-4">
 
+                    <CategoryChart />
 
-
-            <div className="card">
-
-              <h3>
-                Total Income
-              </h3>
-
-              <p>
-                ₹0
-              </p>
+                </div>
 
             </div>
 
+            <div className="mt-4">
 
-
-            <div className="card">
-
-              <h3>
-                Balance
-              </h3>
-
-              <p>
-                ₹0
-              </p>
+                <RecentTransactions />
 
             </div>
 
+            <div className="mt-4">
+
+                <AnalyticsCard />
 
           </div>
 
