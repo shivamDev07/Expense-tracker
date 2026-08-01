@@ -1,13 +1,19 @@
 package com.example.ExpenseTracker.service;
 
+import com.example.ExpenseTracker.dto.DashboardSummaryDTO;
 import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
 import com.example.ExpenseTracker.entity.Expense;
+import com.example.ExpenseTracker.repository.CategoryRepository;
 import com.example.ExpenseTracker.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 
 @Service
@@ -15,6 +21,7 @@ import java.util.List;
 public class ExpenseService {
 
     private final ExpenseRepository expenseRepository;
+    private final CategoryRepository categoryRepository;
 
     // Create Expense
     public Expense createExpense(Expense expense) {
@@ -72,5 +79,37 @@ public class ExpenseService {
 
     public Page<Expense> getExpensesByUser(String userId, Pageable pageable) {
         return expenseRepository.findByUserId(userId, pageable);
+    }
+
+//    summary
+    public DashboardSummaryDTO getDashboardSummary(String userId) {
+
+        List<Expense> expenses = expenseRepository.findByUserId(userId);
+
+        BigDecimal totalExpense = expenses.stream()
+                .map(Expense::getAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        long totalTransactions = expenses.size();
+
+        Instant startOfMonth = LocalDate.now()
+                .withDayOfMonth(1)
+                .atStartOfDay()
+                .toInstant(ZoneOffset.UTC);
+
+        BigDecimal thisMonthExpense = expenses.stream()
+                .filter(expense -> expense.getExpenseDate() != null)
+                .filter(expense -> expense.getExpenseDate().isAfter(startOfMonth))
+                .map(Expense::getAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        long totalCategories = categoryRepository.countBy();
+
+        return new DashboardSummaryDTO(
+                totalExpense,
+                totalTransactions,
+                thisMonthExpense,
+                totalCategories
+        );
     }
 }

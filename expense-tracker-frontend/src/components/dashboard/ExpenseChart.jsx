@@ -8,16 +8,25 @@ import {
   Tooltip
 } from "recharts";
 
-const data = [
-  { month: "Jan", expense: 12000 },
-  { month: "Feb", expense: 15000 },
-  { month: "Mar", expense: 9000 },
-  { month: "Apr", expense: 18000 },
-  { month: "May", expense: 14000 },
-  { month: "Jun", expense: 21000 }
-];
+import { useState, useEffect } from "react";
+import { getMonthlyExpenses } from "../../service/dashboardService";
 
 const ExpenseChart = () => {
+
+  // ✅ State yahan aayegi
+  const [data, setData] = useState([]);
+
+  // ✅ useEffect bhi component ke andar aayega
+  useEffect(() => {
+    getMonthlyExpenses()
+      .then((response) => {
+        setData(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching monthly expenses:", error);
+      });
+  }, []);
+
   return (
     <div className="card shadow-sm border-0 p-3">
       <h5 className="mb-4">Monthly Expenses</h5>

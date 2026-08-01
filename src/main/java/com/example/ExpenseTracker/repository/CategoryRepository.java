@@ -10,4 +10,6 @@ public interface CategoryRepository extends MongoRepository<Category, String> {
     Optional<Category> findByNameIgnoreCase(String name);
 
     boolean existsByNameIgnoreCase(String name);
+
+    long countBy();
 }

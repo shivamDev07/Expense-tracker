@@ -7,12 +7,8 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-const data = [
-  { name: "Food", value: 12000 },
-  { name: "Travel", value: 8000 },
-  { name: "Shopping", value: 15000 },
-  { name: "Bills", value: 5000 }
-];
+import { useState, useEffect } from "react";
+import { getCategoryExpenses } from "../../service/dashboardService";
 
 const COLORS = [
   "#0088FE",
@@ -22,6 +18,17 @@ const COLORS = [
 ];
 
 function CategoryChart() {
+
+  const [data,setData]=useState([]);
+
+  useEffect(()=>{
+
+    getCategoryExpenses()
+        .then((response)=>{
+            setData(response.data);
+        });
+
+  },[]);
 
   return (
 
