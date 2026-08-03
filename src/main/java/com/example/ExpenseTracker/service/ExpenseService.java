@@ -2,6 +2,7 @@ package com.example.ExpenseTracker.service;
 
 import com.example.ExpenseTracker.dto.DashboardSummaryDTO;
 import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
+import com.example.ExpenseTracker.dto.MonthlyExpenseDTO;
 import com.example.ExpenseTracker.entity.Expense;
 import com.example.ExpenseTracker.repository.CategoryRepository;
 import com.example.ExpenseTracker.repository.ExpenseRepository;
@@ -111,5 +112,36 @@ public class ExpenseService {
                 thisMonthExpense,
                 totalCategories
         );
+    }
+
+//    dashboard service part
+    public List<MonthlyExpenseDTO> getMonthlyExpenses(String userId) {
+
+        List<MonthlyExpenseDTO> data = expenseRepository.getMonthlyExpenses(userId);
+
+        String[] months = {
+                "",
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec"
+        };
+
+        for (MonthlyExpenseDTO dto : data) {
+
+            int monthNumber = Integer.parseInt(dto.getMonth());
+
+            dto.setMonth(months[monthNumber]);
+        }
+
+        return data;
     }
 }

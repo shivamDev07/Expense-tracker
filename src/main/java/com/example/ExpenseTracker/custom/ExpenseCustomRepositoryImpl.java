@@ -1,13 +1,18 @@
 package com.example.ExpenseTracker.custom;
 
 import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
+import com.example.ExpenseTracker.dto.MonthlyExpenseDTO;
 import com.example.ExpenseTracker.entity.Expense;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.aggregation.*;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository
@@ -57,5 +62,71 @@ public class ExpenseCustomRepositoryImpl implements ExpenseCustomRepository {
         }
 
         return mongoTemplate.find(query, Expense.class);
+    }
+
+    @Override
+    public List<MonthlyExpenseDTO> getMonthlyExpenses(String userId) {
+
+        MatchOperation match = Aggregation.match(
+                Criteria.where("userId").is(userId)
+        );
+
+        ProjectionOperation project = Aggregation.project()
+                .andExpression("month(expenseDate)").as("month")
+                .and("amount").as("amount");
+
+        GroupOperation group = Aggregation.group("month")
+                .sum("amount").as("total");
+
+        SortOperation sort = Aggregation.sort(Sort.by("_id"));
+
+        Aggregation aggregation = Aggregation.newAggregation(
+                match,
+                project,
+                group,
+                sort
+        );
+
+        AggregationResults<org.bson.Document> results =
+                mongoTemplate.aggregate(
+                        aggregation,
+                        "expenses",
+                        org.bson.Document.class
+                );
+
+        String[] months = {
+                "",
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec"
+        };
+
+        List<MonthlyExpenseDTO> response = new ArrayList<>();
+
+        for (org.bson.Document document : results.getMappedResults()) {
+
+            Integer monthNumber = document.getInteger("_id");
+
+            BigDecimal total =
+                    new BigDecimal(document.get("total").toString());
+
+            response.add(
+                    new MonthlyExpenseDTO(
+                            months[monthNumber],
+                            total.doubleValue()
+                    )
+            );
+        }
+
+        return response;
     }
 }
