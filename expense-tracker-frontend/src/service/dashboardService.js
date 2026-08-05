@@ -10,10 +10,26 @@ export const getDashboardSummary = (userId) => {
     });
 };
 
-export const getMonthlyExpenses = () => {
-    return axios.get(`${BASE_URL}/monthly`);
+export const getMonthlyExpenses = (userId) => {
+    return axios.get(`${BASE_URL}/monthly`, {
+        params: {
+            userId
+        }
+    });
 };
 
-export const getCategoryExpenses = () => {
-    return axios.get(`${BASE_URL}/category`);
+export const getCategoryExpenses = (userId) => {
+    return axios.get(`${BASE_URL}/category`, {
+        params: {
+            userId
+        }
+    });
+};
+
+export const getRecentExpenses = (userId) => {
+    return axios.get(`${BASE_URL}/recent`, {
+        params: {
+            userId
+        }
+    });
 };

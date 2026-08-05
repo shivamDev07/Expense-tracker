@@ -1,8 +1,7 @@
 package com.example.ExpenseTracker.service;
 
-import com.example.ExpenseTracker.dto.DashboardSummaryDTO;
-import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
-import com.example.ExpenseTracker.dto.MonthlyExpenseDTO;
+import com.example.ExpenseTracker.dto.*;
+import com.example.ExpenseTracker.entity.Category;
 import com.example.ExpenseTracker.entity.Expense;
 import com.example.ExpenseTracker.repository.CategoryRepository;
 import com.example.ExpenseTracker.repository.ExpenseRepository;
@@ -12,10 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
-import java.util.List;
+import java.time.*;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -117,31 +114,110 @@ public class ExpenseService {
 //    dashboard service part
     public List<MonthlyExpenseDTO> getMonthlyExpenses(String userId) {
 
-        List<MonthlyExpenseDTO> data = expenseRepository.getMonthlyExpenses(userId);
+        List<Expense> expenses = expenseRepository.findByUserId(userId);
 
-        String[] months = {
-                "",
-                "Jan",
-                "Feb",
-                "Mar",
-                "Apr",
-                "May",
-                "Jun",
-                "Jul",
-                "Aug",
-                "Sep",
-                "Oct",
-                "Nov",
-                "Dec"
-        };
+        Map<String, BigDecimal> monthlyData = new LinkedHashMap<>();
 
-        for (MonthlyExpenseDTO dto : data) {
-
-            int monthNumber = Integer.parseInt(dto.getMonth());
-
-            dto.setMonth(months[monthNumber]);
+        for (Month month : Month.values()) {
+            monthlyData.put(month.name().substring(0, 3), BigDecimal.ZERO);
         }
 
-        return data;
+        for (Expense expense : expenses) {
+
+            if (expense.getExpenseDate() == null) {
+                continue;
+            }
+
+            String month = expense.getExpenseDate()
+                    .atZone(ZoneId.systemDefault())
+                    .getMonth()
+                    .name()
+                    .substring(0, 3);
+
+            monthlyData.put(
+                    month,
+                    monthlyData.get(month).add(expense.getAmount())
+            );
+        }
+
+        List<MonthlyExpenseDTO> response = new ArrayList<>();
+
+        monthlyData.forEach((month, amount) ->
+                response.add(
+                        new MonthlyExpenseDTO(
+                                month,
+                                amount.doubleValue()
+                        )
+                )
+        );
+
+        return response;
+    }
+
+    public List<CategoryExpenseDTO> getCategoryExpenses(String userId) {
+
+        List<Expense> expenses = expenseRepository.findByUserId(userId);
+        List<Category> categories = categoryRepository.findAll();
+
+        Map<String, BigDecimal> categoryMap = new HashMap<>();
+
+        for (Category category : categories) {
+            categoryMap.put(category.getId(), BigDecimal.ZERO);
+        }
+
+        for (Expense expense : expenses) {
+
+            if (expense.getCategoryId() == null) {
+                continue;
+            }
+
+            BigDecimal amount = categoryMap.getOrDefault(
+                    expense.getCategoryId(),
+                    BigDecimal.ZERO
+            );
+
+            categoryMap.put(
+                    expense.getCategoryId(),
+                    amount.add(expense.getAmount())
+            );
+        }
+
+        List<CategoryExpenseDTO> response = new ArrayList<>();
+
+        for (Category category : categories) {
+
+            response.add(
+                    new CategoryExpenseDTO(
+                            category.getName(),
+                            categoryMap.getOrDefault(
+                                    category.getId(),
+                                    BigDecimal.ZERO
+                            )
+                    )
+            );
+
+        }
+
+        return response;
+
+    }
+
+    public List<RecentExpenseDTO> getRecentExpenses(String userId) {
+
+        return expenseRepository.findByUserId(userId)
+                .stream()
+                .sorted(
+                        Comparator.comparing(Expense::getExpenseDate).reversed()
+                )
+                .limit(5)
+                .map(expense -> new RecentExpenseDTO(
+                        expense.getId(),
+                        expense.getTitle(),
+                        expense.getAmount(),
+                        expense.getExpenseDate(),
+                        expense.getCategoryId()
+                ))
+                .toList();
+
     }
 }

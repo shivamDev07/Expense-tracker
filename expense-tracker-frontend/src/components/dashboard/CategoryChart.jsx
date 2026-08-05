@@ -21,14 +21,19 @@ function CategoryChart() {
 
   const [data,setData]=useState([]);
 
-  useEffect(()=>{
+  useEffect(() => {
 
-    getCategoryExpenses()
-        .then((response)=>{
+    const userId = localStorage.getItem("userId");
+
+    getCategoryExpenses(userId)
+        .then((response) => {
             setData(response.data);
+        })
+        .catch((error) => {
+            console.error(error);
         });
 
-  },[]);
+}, []);
 
   return (
 

@@ -13,19 +13,21 @@ import { getMonthlyExpenses } from "../../service/dashboardService";
 
 const ExpenseChart = () => {
 
-  // ✅ State yahan aayegi
   const [data, setData] = useState([]);
 
-  // ✅ useEffect bhi component ke andar aayega
   useEffect(() => {
-    getMonthlyExpenses()
-      .then((response) => {
-        setData(response.data);
-      })
-      .catch((error) => {
-        console.error("Error fetching monthly expenses:", error);
-      });
-  }, []);
+
+  const userId = localStorage.getItem("userId");
+
+  getMonthlyExpenses(userId)
+    .then((response) => {
+      setData(response.data);
+    })
+    .catch((error) => {
+      console.error("Error fetching monthly expenses:", error);
+    });
+
+}, []);
 
   return (
     <div className="card shadow-sm border-0 p-3">

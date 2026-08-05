@@ -1,10 +1,12 @@
 package com.example.ExpenseTracker.custom;
 
+import com.example.ExpenseTracker.dto.CategoryExpenseDTO;
 import com.example.ExpenseTracker.dto.ExpenseFilterRequest;
 import com.example.ExpenseTracker.dto.MonthlyExpenseDTO;
 import com.example.ExpenseTracker.entity.Expense;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
+import org.bson.Document;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.*;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -123,6 +125,56 @@ public class ExpenseCustomRepositoryImpl implements ExpenseCustomRepository {
                     new MonthlyExpenseDTO(
                             months[monthNumber],
                             total.doubleValue()
+                    )
+            );
+        }
+
+        return response;
+    }
+
+    @Override
+    public List<CategoryExpenseDTO> getCategoryExpenses(String userId) {
+
+        MatchOperation match = Aggregation.match(
+                Criteria.where("userId").is(userId)
+        );
+
+        GroupOperation group = Aggregation.group("categoryId")
+                .sum("amount")
+                .as("total");
+
+        SortOperation sort = Aggregation.sort(
+                Sort.by(Sort.Direction.DESC, "total")
+        );
+
+        Aggregation aggregation = Aggregation.newAggregation(
+                match,
+                group,
+                sort
+        );
+
+        AggregationResults<Document> results =
+                mongoTemplate.aggregate(
+                        aggregation,
+                        "expenses",
+                        Document.class
+                );
+
+        List<CategoryExpenseDTO> response = new ArrayList<>();
+
+        for (Document document : results.getMappedResults()) {
+
+            String categoryId = document.getString("_id");
+
+            BigDecimal total =
+                    new BigDecimal(
+                            document.get("total").toString()
+                    );
+
+            response.add(
+                    new CategoryExpenseDTO(
+                            categoryId,
+                            total
                     )
             );
         }

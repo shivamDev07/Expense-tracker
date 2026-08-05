@@ -27,38 +27,25 @@ function Dashboard() {
         <main className="dashboard-content">
 
 
-          <h1>
-            Dashboard
-          </h1>
-
+          <h1>Dashboard</h1>
 
           <SummaryCards />
 
-            <div className="row mt-4">
+          <div className="row mt-4">
 
-                <div className="col-lg-8">
+              <div className="col-lg-8">
+                  <ExpenseChart />
+              </div>
 
-                    <ExpenseChart />
+              <div className="col-lg-4">
+                  <CategoryChart />
+              </div>
 
-                </div>
+          </div>
 
-                <div className="col-lg-4">
+          <div className="mt-4">
 
-                    <CategoryChart />
-
-                </div>
-
-            </div>
-
-            <div className="mt-4">
-
-                <RecentTransactions />
-
-            </div>
-
-            <div className="mt-4">
-
-                <AnalyticsCard />
+              <RecentTransactions />
 
           </div>
 

@@ -1,7 +1,9 @@
 package com.example.ExpenseTracker.controller;
 
+import com.example.ExpenseTracker.dto.CategoryExpenseDTO;
 import com.example.ExpenseTracker.dto.DashboardSummaryDTO;
 import com.example.ExpenseTracker.dto.MonthlyExpenseDTO;
+import com.example.ExpenseTracker.dto.RecentExpenseDTO;
 import com.example.ExpenseTracker.service.DashboardService;
 import com.example.ExpenseTracker.service.ExpenseService;
 import lombok.RequiredArgsConstructor;
@@ -27,11 +29,30 @@ public class DashBoardController {
     }
 
     @GetMapping("/monthly")
-    public ResponseEntity<List<MonthlyExpenseDTO>> getMonthlyExpenses(
-            @RequestParam String userId) {
+    public List<MonthlyExpenseDTO> monthlyExpenses(
+            @RequestParam String userId
 
-        return ResponseEntity.ok(
-                dashboardService.getMonthlyExpenses(userId)
-        );
+    ) {
+
+        return expenseService.getMonthlyExpenses(userId);
+
+    }
+
+    @GetMapping("/category")
+    public List<CategoryExpenseDTO> categoryExpenses(
+            @RequestParam String userId
+    ) {
+
+        return expenseService.getCategoryExpenses(userId);
+
+    }
+
+    @GetMapping("/recent")
+    public List<RecentExpenseDTO> recentExpenses(
+            @RequestParam String userId
+    ) {
+
+        return expenseService.getRecentExpenses(userId);
+
     }
 }
