@@ -19,21 +19,23 @@ const COLORS = [
 
 function CategoryChart() {
 
-  const [data,setData]=useState([]);
+  const [loading,setLoading]=useState(true);
 
   useEffect(() => {
 
-    const userId = localStorage.getItem("userId");
-
-    getCategoryExpenses(userId)
+    getCategoryExpenses()
         .then((response) => {
             setData(response.data);
         })
-        .catch((error) => {
-            console.error(error);
+        .finally(()=>{
+          setLoading(false);
         });
 
-}, []);
+    }, []);
+
+    if(loading){
+      return <h5>Loading Chart...</h5>;
+    }
 
   return (
 

@@ -2,34 +2,24 @@ import axios from "axios";
 
 const BASE_URL = "http://localhost:8080/api/dashboard";
 
-export const getDashboardSummary = (userId) => {
-    return axios.get(`${BASE_URL}/summary`, {
-        params: {
-            userId
-        }
-    });
+const getAuthHeader = () => ({
+    headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+});
+
+export const getDashboardSummary = () => {
+    return axios.get(`${BASE_URL}/summary`, getAuthHeader());
 };
 
-export const getMonthlyExpenses = (userId) => {
-    return axios.get(`${BASE_URL}/monthly`, {
-        params: {
-            userId
-        }
-    });
+export const getMonthlyExpenses = () => {
+    return axios.get(`${BASE_URL}/monthly`, getAuthHeader());
 };
 
-export const getCategoryExpenses = (userId) => {
-    return axios.get(`${BASE_URL}/category`, {
-        params: {
-            userId
-        }
-    });
+export const getCategoryExpenses = () => {
+    return axios.get(`${BASE_URL}/category`, getAuthHeader());
 };
 
-export const getRecentExpenses = (userId) => {
-    return axios.get(`${BASE_URL}/recent`, {
-        params: {
-            userId
-        }
-    });
+export const getRecentExpenses = () => {
+    return axios.get(`${BASE_URL}/recent`, getAuthHeader());
 };

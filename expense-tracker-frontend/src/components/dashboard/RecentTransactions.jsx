@@ -4,17 +4,23 @@ import { getRecentExpenses } from "../../service/dashboardService";
 function RecentTransactions() {
 
     const [expenses, setExpenses] = useState([]);
+    const [loading,setLoading]=useState(true);
 
     useEffect(() => {
 
-        const userId = localStorage.getItem("userId");
-
-        getRecentExpenses(userId)
-            .then((response) => {
+        getRecentExpenses()
+            .then((response)=>{
                 setExpenses(response.data);
-            });
+            })
+            .finally(()=>{
+                setLoading(false);
+        });
 
     }, []);
+
+    if(loading){
+        return <h5>Loading Transactions...</h5>;
+    }
 
     return (
 
@@ -40,20 +46,33 @@ function RecentTransactions() {
 
                     expenses.map(expense => (
 
-                        <tr key={expense.id}>
+                        expenses.length === 0 ? (
 
-                            <td>{expense.title}</td>
+<tr>
 
-                            <td>₹ {expense.amount}</td>
+<td colSpan="3" className="text-center">
+No Expenses Found
+</td>
 
-                            <td>
-                                {
-                                    new Date(expense.expenseDate)
-                                        .toLocaleDateString()
-                                }
-                            </td>
+</tr>
 
-                        </tr>
+) : (
+
+expenses.map(expense => (
+
+                    <tr key={expense.id}>
+
+                    <td>{expense.title}</td>
+
+                    <td>₹ {expense.amount}</td>
+
+                    <td>{new Date(expense.expenseDate).toLocaleDateString()}</td>
+
+                    </tr>
+
+                    ))
+
+                    )
 
                     ))
 

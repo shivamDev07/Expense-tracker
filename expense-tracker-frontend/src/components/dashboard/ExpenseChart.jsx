@@ -13,21 +13,24 @@ import { getMonthlyExpenses } from "../../service/dashboardService";
 
 const ExpenseChart = () => {
 
-  const [data, setData] = useState([]);
+  const [data,setData]=useState([]);
+  const [loading,setLoading]=useState(true);
 
   useEffect(() => {
 
-  const userId = localStorage.getItem("userId");
-
-  getMonthlyExpenses(userId)
-    .then((response) => {
-      setData(response.data);
+  getMonthlyExpenses()
+    .then((response)=>{
+        setData(response.data);
     })
-    .catch((error) => {
-      console.error("Error fetching monthly expenses:", error);
+    .finally(()=>{
+        setLoading(false);
     });
 
-}, []);
+  }, []);
+
+  if(loading){
+    return <h5>Loading Chart...</h5>;
+  }
 
   return (
     <div className="card shadow-sm border-0 p-3">

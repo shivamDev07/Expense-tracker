@@ -1,5 +1,6 @@
 package com.example.ExpenseTracker.security;
 
+import com.example.ExpenseTracker.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -44,7 +45,19 @@ public class JwtService {
         return claims.getSubject();
     }
 
-    public boolean isTokenValid(String token, String email) {
-        return extractEmail(token).equals(email);
+    public boolean isTokenValid(String token, User user) {
+
+        try {
+
+            String email = extractEmail(token);
+
+            return email.equals(user.getEmail());
+
+        } catch (Exception e) {
+
+            return false;
+
+        }
+
     }
 }

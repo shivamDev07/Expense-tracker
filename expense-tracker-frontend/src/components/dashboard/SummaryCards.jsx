@@ -10,19 +10,23 @@ function SummaryCards() {
         totalCategories: 0
     });
 
+    const [loading, setLoading] = useState(true);
+
     useEffect(() => {
 
-        const userId = localStorage.getItem("userId");
-
-        getDashboardSummary(userId)
-            .then((response) => {
+       getDashboardSummary()
+            .then((response)=>{
                 setSummary(response.data);
             })
-            .catch((error) => {
-                console.error(error);
+            .finally(()=>{
+                setLoading(false);
             });
 
-    }, []);
+        }, []);
+
+        if (loading) {
+            return <h4>Loading Dashboard...</h4>;
+        }
 
     return (
 
